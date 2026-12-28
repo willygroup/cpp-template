@@ -1,30 +1,30 @@
 .PHONY: all debug release test run clean format
 
-# Comando di default: compila in modalità debug
+# Default target: build in debug mode
 all: debug
 
-# Configura e compila in Debug
+# Configure and build in Debug mode
 debug:
 	cmake --preset debug
 	cmake --build --preset debug
 
-# Configura e compila in Release
+# Configure and build in Release mode
 release:
 	cmake --preset release
 	cmake --build --preset release
 
-# Compila (debug) ed esegue i test
+# Build (debug) and run all unit tests
 test: debug
 	ctest --preset debug
 
-# Compila (debug) e avvia l'eseguibile principale
+# Build (debug) and run the main executable
 run: debug
 	./build/debug/my-project
 
-# Formatta tutto il codice sorgente con clang-format
+# Format all source and header files using clang-format
 format:
-	find include src tests -name '*.hpp' -o -name '*.cpp' | xargs clang-format -i
+	find include src tests \( -name '*.hpp' -o -name '*.cpp' -o -name '*.hpp.in' \) -print0 | xargs -0 clang-format -i
 
-# Pulisce le cartelle di build
+# Remove build directories
 clean:
 	rm -rf build

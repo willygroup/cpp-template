@@ -1,28 +1,28 @@
 # Changelog
 
-Tutte le modifiche rilevanti a questo progetto saranno documentate in questo file.
+All notable changes to this project will be documented in this file.
 
-Il formato è basato su [Keep a Changelog](https://keepachangelog.com),
-e questo progetto aderisce al [Semantic Versioning](https://semver.org).
+The format is based on [Keep a Changelog](https://keepachangelog.com),
+and this project adheres to [Semantic Versioning](https://semver.org).
 
 ## [Unreleased]
 
-### Added
-- Pipeline CI/CD su GitHub Actions (da configurare).
-
-## - 2026-12-28
+## [0.1.0] - 2026-12-28
 
 ### Added
-- Sistema di build moderno basato su **CMake** (minimo 3.25) con standard **C++20**.
-- File `CMakePresets.json` con profili `debug` e `release`, build parallela (`jobs: 0`) ed export automatico di `compile_commands.json`.
-- Integrazione di **Catch2 v3.7.1** tramite `FetchContent` con flag `SYSTEM` per isolare i warning delle dipendenze esterne.
-- Rilevamento automatico di **ccache** per velocizzare le ricompilazioni.
-- `Makefile` nella root con comandi rapidi (`all`, `debug`, `release`, `test`, `run`, `format`, `clean`).
-- Configurazione `.clang-format` (stile Google, indentazione a 4 spazi, limite 100 colonne).
-- Separazione architetturale tra libreria core (`my_project_lib`), eseguibile (`my-project`) e test (`unit_tests`).
-- Documentazione completa in `README.md` e registro modifiche in `CHANGELOG.md`.
+- Modern build system based on **CMake** (minimum 3.25) targeting the **C++20** standard.
+- `CMakePresets.json` with `debug` and `release` profiles, parallel builds (`jobs: 0`), and automatic `compile_commands.json` export.
+- Integrated **Catch2 v3.7.1** via `FetchContent` with the `SYSTEM` keyword to isolate third-party compiler warnings.
+- Automatic project version header generation (`include/my-project/version.hpp.in` -> `version.hpp`) synchronized with `CMakeLists.txt`.
+- Automated HTML API documentation setup via **Doxygen** (`Doxyfile.in` and `docs` CMake/Make target).
+- Automatic **ccache** detection to accelerate incremental and clean rebuilds.
+- Root `Makefile` wrapper with quick shortcuts (`all`, `debug`, `release`, `test`, `run`, `docs`, `format`, `clean`).
+- `.clang-format` configuration (Google style, 4-space indentation, 100-column limit).
+- GitHub Actions CI workflow (`.github/workflows/ci.yml` using `actions/checkout@v6`) running `debug` and `release` builds and CTest suites on `main` and `dev` branches.
+- Architectural separation between the core library (`my_project_lib`), main executable (`my-project`), and test runner (`unit_tests`).
+- Complete English documentation in `README.md` and version tracking in `CHANGELOG.md`.
 
 ### Changed
-- Sostituito il file placeholder `include/my-project/header_files.cpp` con header `.hpp` strutturati (`greeter.hpp`).
-- Rifattorizzato `src/main.cpp` rimuovendo `using namespace std;` e allineando i commenti Doxygen.
-- Aggiornato `.gitignore` per escludere le directory `build/`, `.cache/` e `compile_commands.json`.
+- Replaced the placeholder `include/my-project/header_files.cpp` with structured `.hpp` headers (`greeter.hpp`).
+- Refactored `src/main.cpp` by removing `using namespace std;` and adding standard English Doxygen comments across all source files.
+- Updated `.gitignore` to exclude `build/`, `.cache/`, and `compile_commands.json`.
